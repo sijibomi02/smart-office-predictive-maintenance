@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fantasy Points — THE CAGE</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/fantasy.css">
+</head>
+<body>
+
+<!-- ── GATE OVERLAY ── -->
+<div id="admin-gate">
+
+  <!-- MAIN CTA — prominent -->
+  <div class="gate-main">
+    <div class="gate-logo">THE <span>CAGE</span></div>
+    <div class="gate-event">Fantasy Points · Ikole H.O.R.</div>
+
+    <button class="gate-cta" onclick="viewOnly()">
+      Continue to Fantasy
+      <span class="gate-cta-sub">View scores, stats &amp; leaderboard</span>
+    </button>
+  </div>
+
+  <!-- ADMIN — subtle, collapsible -->
+  <div class="gate-admin-section">
+    <button class="gate-admin-toggle" id="admin-toggle" onclick="toggleAdminForm()">
+      <span>Admin</span>
+      <span class="toggle-arrow">▼</span>
+    </button>
+    <div class="gate-admin-form" id="admin-form">
+      <input class="gate-input" type="password" id="gate-pw" placeholder="password"
+        autocomplete="off" onkeydown="if(event.key==='Enter')tryLogin()">
+      <button class="gate-btn" onclick="tryLogin()">Unlock</button>
+      <div class="gate-err" id="gate-err"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ── ADMIN STATUS BAR ── -->
+<div id="admin-bar" class="hidden">
+  <span>🔓 &nbsp;Admin Mode — Stats Logging Enabled</span>
+  <button class="admin-bar-out" onclick="logOut()">Sign Out</button>
+</div>
+
+<!-- ── SYNC STATUS ── -->
+<div id="sync-bar" style="
+  position:sticky; top:57px; z-index:189;
+  background:rgba(8,8,8,0.9);
+  border-bottom:1px solid rgba(255,255,255,0.05);
+  padding:6px 40px;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size:10px; letter-spacing:2px; text-transform:uppercase;
+">
+  <span style="color:rgba(242,242,237,0.2);">☁ Live Stats · Shared Across All Devices</span>
+  <span id="sync-status" style="transition:opacity 0.4s;opacity:0;font-size:10px;letter-spacing:2px;"></span>
+</div>
+
+<nav>
+  <a class="nav-back" href="index.html">← Back</a>
+  <div class="nav-brand">THE CAGE</div>
+  <div class="nav-tag">Fantasy Points</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg-text">FANTASY</div>
+  <div class="hero-pill"><span class="dot"></span> &nbsp;The Cage · Fantasy Points · Ikole H.O.R.</div>
+  <h1 class="hero-title">FANTASY<span>POINTS</span></h1>
+  <p class="hero-sub">Player Ratings · Match by Match</p>
+
+  <div class="key-bar">
+    <div class="key-item">
+      <span class="key-pts" style="color:#C8FF00">1</span>
+      <span class="key-label">Appearance</span>
+    </div>
+    <div class="key-item">
+      <span class="key-pts" style="color:#22c55e">4</span>
+      <span class="key-label">Goal</span>
+    </div>
+    <div class="key-item">
+      <span class="key-pts" style="color:#38BDF8">2</span>
+      <span class="key-label">Assist</span>
+    </div>
+    <div class="key-item">
+      <span class="key-pts" style="color:#F59E0B">1</span>
+      <span class="key-label">Ball Recovery</span>
+    </div>
+    <div class="key-item">
+      <span class="key-pts" style="color:#A78BFA">1</span>
+      <span class="key-label">Save</span>
+    </div>
+    <div class="key-item">
+      <span class="key-pts" style="color:#FF3B3B">-1</span>
+      <span class="key-label">per 2 Goals Conc.</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<div class="content">
+
+  <!-- ── MATCH TABS ── -->
+  <p class="sec-label">📋 Select a Match</p>
+  <div class="match-tabs">
+    <button class="mtab active" onclick="switchMatch(0,this)">
+      Match 01<span class="mtab-teams">Iron Wall vs Street Dogs</span>
+    </button>
+    <button class="mtab" onclick="switchMatch(1,this)">
+      Match 02<span class="mtab-teams">Rapid FC vs The Outlaws</span>
+    </button>
+    <button class="mtab" onclick="switchMatch(2,this)">
+      Match 03<span class="mtab-teams">Iron Wall vs Dark Horses</span>
+    </button>
+    <button class="mtab" onclick="switchMatch(3,this)">
+      Match 04<span class="mtab-teams">Rapid FC vs Cold Blooded</span>
+    </button>
+    <button class="mtab" onclick="switchMatch(4,this)">
+      Match 05<span class="mtab-teams">Street Dogs vs Dark Horses</span>
+    </button>
+    <button class="mtab" onclick="switchMatch(5,this)">
+      Match 06<span class="mtab-teams">Cold Blooded vs The Outlaws</span>
+    </button>
+  </div>
+
+  <!-- ── LOG STATS BAR ── -->
+  <div id="log-bar-wrap" style="position:relative;">
+    <!-- Lock cover shown when not admin -->
+    <div class="log-lock-cover" id="lock-cover" onclick="reopenGate()">
+      <span class="lock-prompt">🔒 &nbsp;Admin Login Required to Log Stats</span>
+    </div>
+    <div class="log-entry-bar log-locked" id="log-bar">
+      <div class="log-field">
+        <label>Player</label>
+        <select id="log-player"></select>
+      </div>
+      <div class="log-field">
+        <label>Appeared</label>
+        <select id="log-app" style="width:70px;">
+          <option value="0">No</option>
+          <option value="1">Yes</option>
+        </select>
+      </div>
+      <div class="log-field">
+        <label>Goals</label>
+        <input type="number" id="log-goals" min="0" max="20" value="0">
+      </div>
+      <div class="log-field">
+        <label>Assists</label>
+        <input type="number" id="log-assists" min="0" max="20" value="0">
+      </div>
+      <div class="log-field">
+        <label>Ball Rec.</label>
+        <input type="number" id="log-br" min="0" max="30" value="0">
+      </div>
+      <div class="log-field">
+        <label>Saves</label>
+        <input type="number" id="log-saves" min="0" max="30" value="0">
+      </div>
+      <div class="log-field">
+        <label>Goals Conc.</label>
+        <input type="number" id="log-gc" min="0" max="20" value="0" title="Goals conceded by this player's team">
+      </div>
+      <button class="log-btn" onclick="logStat()">+ Add</button>
+      <button class="log-btn" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);color:#38BDF8;" onclick="openEditModal()">✏ Edit Player</button>
+      <button class="log-btn del" onclick="resetMatch()">Reset Match</button>
+    </div>
+  </div>
+
+  <!-- ── MATCH PANELS ── -->
+  <div id="match-panels"></div>
+
+  <!-- ── OVERALL LEADERBOARD ── -->
+  <div class="lb-section">
+    <div class="divider" style="margin-bottom:48px;"></div>
+    <p class="sec-label">🏆 Overall Rankings</p>
+    <h2 class="sec-title">All Players</h2>
+    <p class="sec-sub">Cumulative fantasy points across all matches</p>
+    <div class="lb-wrap">
+      <table class="lb-table">
+        <thead>
+          <tr>
+            <th style="width:36px">#</th>
+            <th class="left">Player</th>
+            <th>AP</th><th>G</th><th>A</th><th>BR</th><th>SV</th><th>GC</th>
+            <th>PTS</th>
+            <th class="pts-bar-cell"></th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="divider"></div>
+<footer>
+  <span>The Cage · Fantasy Points · Ikole H.O.R. · Metropolitano</span>
+  <span>Group Stage · 4v4 · 2026</span>
+</footer>
+
+<script src="js/fantasy.js"></script>
+<!-- ── EDIT MODAL ── -->
+<!-- ── EDIT MODAL ── -->
+<div id="edit-modal" style="
+  display:none; position:fixed; inset:0; z-index:9999;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+">
+  <div style="
+    background:#111; border:1px solid rgba(200,255,0,0.25);
+    padding:32px; max-width:480px; width:90%; position:relative;
+  ">
+    <div style="font-family:'Black Ops One',cursive;font-size:20px;letter-spacing:2px;margin-bottom:4px;color:#C8FF00;">✏ EDIT PLAYER STATS</div>
+    <div id="edit-player-label" style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(242,242,237,0.35);margin-bottom:24px;"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Appeared</label>
+        <select id="edit-app" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-family:'Barlow',sans-serif;font-size:14px;">
+          <option value="0">No</option>
+          <option value="1">Yes</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Goals</label>
+        <input type="number" id="edit-goals" min="0" max="20" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-size:14px;font-family:'Barlow',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Assists</label>
+        <input type="number" id="edit-assists" min="0" max="20" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-size:14px;font-family:'Barlow',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Ball Rec.</label>
+        <input type="number" id="edit-br" min="0" max="30" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-size:14px;font-family:'Barlow',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Saves</label>
+        <input type="number" id="edit-saves" min="0" max="30" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-size:14px;font-family:'Barlow',sans-serif;">
+      </div>
+      <div>
+        <label style="font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(242,242,237,0.4);display:block;margin-bottom:6px;">Goals Conc.</label>
+        <input type="number" id="edit-gc" min="0" max="20" style="width:100%;background:#1a1a1a;border:1px solid rgba(255,255,255,0.1);color:#f2f2ed;padding:8px 10px;font-size:14px;font-family:'Barlow',sans-serif;">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button onclick="saveEdit()" style="
+        flex:1;padding:12px;background:rgba(200,255,0,0.12);
+        border:1px solid rgba(200,255,0,0.4);color:#C8FF00;
+        font-family:'Barlow Condensed',sans-serif;font-size:12px;
+        letter-spacing:3px;text-transform:uppercase;cursor:pointer;
+      ">✓ Save Changes</button>
+      <button onclick="deletePlayerStats()" style="
+        flex:1;padding:12px;background:rgba(255,59,59,0.08);
+        border:1px solid rgba(255,59,59,0.3);color:#FF3B3B;
+        font-family:'Barlow Condensed',sans-serif;font-size:12px;
+        letter-spacing:3px;text-transform:uppercase;cursor:pointer;
+      ">🗑 Clear This Player</button>
+      <button onclick="closeEditModal()" style="
+        width:100%;padding:10px;background:transparent;
+        border:1px solid rgba(255,255,255,0.08);color:rgba(242,242,237,0.3);
+        font-family:'Barlow Condensed',sans-serif;font-size:11px;
+        letter-spacing:3px;text-transform:uppercase;cursor:pointer;margin-top:4px;
+      ">Cancel</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
