@@ -1,0 +1,374 @@
+/* ── FIXTURES PAGE STYLES — THE CAGE ── */
+
+/* Scanlines background effect */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 3px,
+    rgba(200, 255, 0, 0.008) 3px, rgba(200, 255, 0, 0.008) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nav-brand {
+  color: rgba(200, 255, 0, 0.45);
+  font-size: 14px;
+}
+
+.nav-right {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.25);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 80px 24px 60px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 80% at 50% 0%, rgba(200, 255, 0, 0.05) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.hero-bg-text {
+  position: absolute;
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(100px, 22vw, 240px);
+  color: rgba(200, 255, 0, 0.022);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  letter-spacing: -6px;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(200, 255, 0, 0.3);
+  padding: 7px 18px;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.1s both;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(64px, 16vw, 160px);
+  line-height: 0.88;
+  letter-spacing: -4px;
+  text-transform: uppercase;
+  animation: fadeUp 0.9s ease 0.2s both;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 60px rgba(200, 255, 0, 0.1);
+}
+.hero-title span { color: var(--lime); display: block; }
+
+.hero-sub {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(14px, 3vw, 20px);
+  letter-spacing: 6px;
+  color: var(--grey);
+  margin-top: 12px;
+  animation: fadeUp 0.9s ease 0.3s both;
+  position: relative;
+  z-index: 1;
+}
+
+/* MAIN CONTENT */
+.content {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 24px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* DAY BLOCK */
+.day-block { margin-bottom: 64px; }
+
+.day-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.day-label {
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(32px, 6vw, 52px);
+  letter-spacing: -1px;
+  line-height: 1;
+  color: var(--white);
+}
+.day-label span { color: var(--lime); }
+
+.day-date {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.3);
+  padding-bottom: 2px;
+  align-self: flex-end;
+}
+
+.day-rule {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200, 255, 0, 0.4), rgba(200, 255, 0, 0.05), transparent);
+  margin-bottom: 20px;
+}
+
+/* MATCH CARD */
+.match-card {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 3px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+  animation: fadeUp 0.7s ease both;
+}
+.match-card:hover {
+  background: var(--panel2);
+  border-color: rgba(200, 255, 0, 0.15);
+}
+
+.match-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0; width: 3px;
+  background: var(--lime);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.match-card:hover::before { opacity: 1; }
+
+.match-wm {
+  position: absolute;
+  right: 16px; top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Black Ops One', cursive;
+  font-size: 80px;
+  color: rgba(255, 255, 255, 0.025);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.match-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 24px 28px;
+  gap: 12px;
+}
+
+.match-team {
+  display: flex;
+  flex-direction: column;
+}
+.match-team.right { align-items: flex-end; text-align: right; }
+
+.team-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.team-badge.right { flex-direction: row-reverse; }
+
+.badge-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.match-team-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  letter-spacing: 2px;
+  color: var(--white);
+  line-height: 1;
+}
+
+.match-team-group {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.25);
+  margin-top: 4px;
+}
+
+.match-vs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.vs-text {
+  font-family: 'Black Ops One', cursive;
+  font-size: 18px;
+  color: rgba(242, 242, 237, 0.2);
+  letter-spacing: 2px;
+}
+
+.match-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--lime);
+  white-space: nowrap;
+}
+
+.match-num-badge {
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 2px 7px;
+}
+
+.match-meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 8px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta-tag {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.2);
+}
+
+.meta-stage {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border: 1px solid rgba(200, 255, 0, 0.2);
+  color: rgba(200, 255, 0, 0.6);
+}
+
+/* TBA SECTION */
+.tba-block { margin-bottom: 64px; }
+.tba-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.tba-label {
+  font-family: 'Black Ops One', cursive;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: -1px;
+  line-height: 1;
+  color: rgba(242, 242, 237, 0.2);
+}
+
+.tba-rule {
+  width: 100%;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.05);
+  margin-bottom: 20px;
+}
+
+.tba-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-style: dashed;
+  margin-bottom: 3px;
+  padding: 22px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.tba-card:hover { opacity: 0.75; }
+
+.tba-match-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: rgba(242, 242, 237, 0.4);
+}
+
+.tba-vs {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.15);
+  margin-top: 3px;
+}
+
+.tba-pill {
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  padding: 4px 12px;
+  color: rgba(242, 242, 237, 0.2);
+}
+
+/* Legend */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 48px;
+  padding: 18px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(242, 242, 237, 0.4);
+}
+
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+.match-card:nth-child(1) { animation-delay: 0.05s; }
+.match-card:nth-child(2) { animation-delay: 0.15s; }
+.match-card:nth-child(3) { animation-delay: 0.25s; }
+
+@media (max-width: 640px) {
+  .match-inner { padding: 18px 16px; gap: 8px; }
+  .match-meta { padding: 8px 16px; }
+  .day-header { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .day-date { align-self: flex-start; }
+}

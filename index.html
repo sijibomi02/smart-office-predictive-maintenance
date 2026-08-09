@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE CAGE — Ikole H.O.R. 4v4</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">THE <span>CAGE</span></div>
+  <div class="nav-meta">Ikole H.O.R. · 4v4</div>
+  <div class="nav-badge">
+    <a href="fixtures.html" class="fixtures-link">
+      <span class="fixtures-blink"></span>
+      <span>Fixtures</span>
+      <span class="fixtures-new">NEW</span>
+    </a>
+    <a href="fantasy.html" class="fixtures-link fantasy-link" style="margin-left:6px;">
+      <span class="fantasy-blink"></span>
+      <span>Fantasy</span>
+      <span class="fixtures-new fantasy-new">🏆</span>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">CAGE</div>
+  <div class="corner c-tl"></div><div class="corner c-tr"></div>
+  <div class="corner c-bl"></div><div class="corner c-br"></div>
+
+  <div class="hero-pill"><span class="dot"></span> Ikole H.O.R. Presents</div>
+  <h1 class="hero-title">THE<span>CAGE</span></h1>
+  <p class="hero-sub">4 v 4 · Metropolitano</p>
+  <p class="hero-tagline">No passengers. No excuses. One champion.</p>
+
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-n">6</span><span class="hstat-l">Teams</span></div>
+    <div class="hstat"><span class="hstat-n">4v4</span><span class="hstat-l">Format</span></div>
+    <div class="hstat"><span class="hstat-n">₦1K</span><span class="hstat-l">Buy-In</span></div>
+    <div class="hstat"><span class="hstat-n">10</span><span class="hstat-l">Matches</span></div>
+    <div class="hstat"><span class="hstat-n">FRI</span><span class="hstat-l">9 May · 4PM</span></div>
+  </div>
+
+  <p class="scroll-hint">↓ scroll</p>
+</section>
+
+<!-- COUNTDOWN -->
+<div class="divider"></div>
+<section class="section" style="text-align:center;">
+  <p class="sec-label">⏳ Time Until Kickoff</p>
+  <h2 class="sec-title">The Cage Opens</h2>
+  <p style="font-size:13px;color:var(--grey);margin-bottom:36px;font-style:italic;">Friday · 4:00 PM · Metropolitano · Ikole H.O.R.</p>
+
+  <div id="countdown" style="display:flex;justify-content:center;flex-wrap:wrap;gap:2px;background:rgba(255,255,255,0.04);border:1px solid rgba(200,255,0,0.12);max-width:600px;margin:0 auto 24px;">
+    <div class="cd-block">
+      <span class="cd-num" id="cd-days">--</span>
+      <span class="cd-label">Days</span>
+    </div>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-hours">--</span>
+      <span class="cd-label">Hours</span>
+    </div>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-mins">--</span>
+      <span class="cd-label">Minutes</span>
+    </div>
+    <div class="cd-block">
+      <span class="cd-num" id="cd-secs">--</span>
+      <span class="cd-label">Seconds</span>
+    </div>
+  </div>
+
+  <div id="cd-done" style="display:none;">
+    <p style="font-family:'Black Ops One',cursive;font-size:clamp(24px,5vw,42px);color:var(--lime);letter-spacing:2px;">THE CAGE IS OPEN 🔥</p>
+    <p style="font-size:13px;color:var(--grey);margin-top:8px;font-style:italic;">Get to Metropolitano. It's on.</p>
+  </div>
+</section>
+
+<!-- TEAMS -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">⚽ The Six</p>
+  <h2 class="sec-title">The Teams</h2>
+  <p style="font-size:13px;color:var(--grey);margin-bottom:32px;font-style:italic;">Squads are randomized — players are drawn into teams. Names & crests below.</p>
+
+  <div class="teams-grid">
+
+    <!-- TEAM 1: THE IRON WALL -->
+    <a class="team-link" href="ironwall.html">
+    <div class="team-card" style="--team-color:#C8FF00;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="8" width="32" height="24" rx="1" stroke="#C8FF00" stroke-width="1.5"/>
+          <rect x="9" y="8" width="5" height="24" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1"/>
+          <rect x="17" y="8" width="6" height="24" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1"/>
+          <rect x="26" y="8" width="5" height="24" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1"/>
+          <line x1="4" y1="20" x2="36" y2="20" stroke="#C8FF00" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">Iron Wall</span>
+        <span class="team-motto">"Break us if you can."</span>
+        <span class="team-group">Group A</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+    <!-- TEAM 2: STREET DOGS -->
+    <a class="team-link" href="streetdogs.html">
+    <div class="team-card" style="--team-color:#FF3B3B;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="20,4 28,14 36,14 30,22 33,34 20,27 7,34 10,22 4,14 12,14" stroke="#FF3B3B" stroke-width="1.5" fill="rgba(255,59,59,0.08)"/>
+          <circle cx="20" cy="19" r="4" stroke="#FF3B3B" stroke-width="1.2"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">Street Dogs</span>
+        <span class="team-motto">"Hunger never sleeps."</span>
+        <span class="team-group">Group A</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+    <!-- TEAM 3: DARK HORSES -->
+    <a class="team-link" href="darkhorses.html">
+    <div class="team-card" style="--team-color:#A78BFA;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 32 C10 20 14 12 20 8 C26 12 30 20 30 32" stroke="#A78BFA" stroke-width="1.5" fill="rgba(167,139,250,0.08)"/>
+          <path d="M20 8 L20 4" stroke="#A78BFA" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M17 6 L20 4 L23 6" stroke="#A78BFA" stroke-width="1.2"/>
+          <line x1="10" y1="24" x2="30" y2="24" stroke="#A78BFA" stroke-width="1" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">Dark Horses</span>
+        <span class="team-motto">"Nobody sees us coming."</span>
+        <span class="team-group">Group A</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+    <!-- TEAM 4: RAPID FC -->
+    <a class="team-link" href="rapidfc.html">
+    <div class="team-card" style="--team-color:#F59E0B;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M8 20 L20 6 L32 20 L26 20 L26 34 L14 34 L14 20 Z" stroke="#F59E0B" stroke-width="1.5" fill="rgba(245,158,11,0.08)"/>
+          <path d="M16 20 L20 13 L24 20" stroke="#F59E0B" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">Rapid FC</span>
+        <span class="team-motto">"Speed kills."</span>
+        <span class="team-group">Group B</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+    <!-- TEAM 5: COLD BLOODED -->
+    <a class="team-link" href="coldblooded.html">
+    <div class="team-card" style="--team-color:#38BDF8;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="14" stroke="#38BDF8" stroke-width="1.5" fill="rgba(56,189,248,0.06)"/>
+          <path d="M20 8 L20 32 M8 20 L32 20 M11.5 11.5 L28.5 28.5 M28.5 11.5 L11.5 28.5" stroke="#38BDF8" stroke-width="1" stroke-dasharray="2 2"/>
+          <circle cx="20" cy="20" r="3" fill="#38BDF8" opacity="0.6"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">Cold Blooded</span>
+        <span class="team-motto">"Ice in the veins."</span>
+        <span class="team-group">Group B</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+    <!-- TEAM 6: THE OUTLAWS -->
+    <a class="team-link" href="outlaws.html">
+    <div class="team-card" style="--team-color:#FB923C;">
+      <div class="team-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 4 L36 14 L36 26 L20 36 L4 26 L4 14 Z" stroke="#FB923C" stroke-width="1.5" fill="rgba(251,146,60,0.07)"/>
+          <path d="M14 18 L18 22 L26 14" stroke="#FB923C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="team-info">
+        <span class="team-name">The Outlaws</span>
+        <span class="team-motto">"Rules are for the others."</span>
+        <span class="team-group">Group B</span>
+      </div>
+      <span class="team-arrow">→</span>
+    </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- FORMAT -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">📋 Structure</p>
+  <h2 class="sec-title">Tournament Format</h2>
+
+  <div class="format-row">
+    <div class="fmt-cell">
+      <span class="fmt-num">01</span>
+      <span class="fmt-icon">🔗</span>
+      <div class="fmt-title">Group Stage</div>
+      <div class="fmt-desc">2 groups of 3. Each team plays the other 2 in their group. Top 2 from each group advance to the semis.</div>
+    </div>
+    <div class="fmt-cell">
+      <span class="fmt-num">02</span>
+      <span class="fmt-icon">⚔️</span>
+      <div class="fmt-title">Semi-Finals</div>
+      <div class="fmt-desc">A1 vs B2 · B1 vs A2. Cross-bracket knockout. No draws — pens decide if level at full time.</div>
+    </div>
+    <div class="fmt-cell">
+      <span class="fmt-num">03</span>
+      <span class="fmt-icon">🥉</span>
+      <div class="fmt-title">3rd Place Play-off</div>
+      <div class="fmt-desc">Semi-final losers meet. Bronze is still something — no one gets a free pass.</div>
+    </div>
+    <div class="fmt-cell">
+      <span class="fmt-num">04</span>
+      <span class="fmt-icon">👑</span>
+      <div class="fmt-title">The Final</div>
+      <div class="fmt-desc">The last two standing. One pitch, one trophy, one name in the Ikole H.O.R. Hall of Fame.</div>
+    </div>
+  </div>
+
+  <!-- Bracket SVG -->
+  <div class="bracket-wrap">
+    <div class="bracket-inner">
+      <svg viewBox="0 0 580 210" width="100%" style="display:block;">
+        <defs>
+          <style>
+            .bt{fill:#1a1a1a;stroke:rgba(255,255,255,0.08);stroke-width:1;}
+            .bt-f{fill:#0d1f0d;stroke:rgba(200,255,0,0.35);stroke-width:1.5;}
+            .bl{stroke:rgba(255,255,255,0.12);stroke-width:1;fill:none;}
+            .bl-g{stroke:rgba(200,255,0,0.45);stroke-width:1.5;fill:none;}
+            .bt{fill:#1a1a1a;stroke:rgba(255,255,255,0.08);stroke-width:1;}
+            .lt{fill:rgba(242,242,237,0.45);font-family:'Barlow Condensed',sans-serif;font-size:10px;}
+            .lw{fill:rgba(242,242,237,0.85);font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;}
+            .lg{fill:rgba(200,255,0,0.8);font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:1px;}
+          </style>
+        </defs>
+        <!-- Group A label -->
+        <text x="8" y="18" class="lg">GROUP A</text>
+        <rect x="8" y="24" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="39" class="lt" text-anchor="middle">Iron Wall</text>
+        <rect x="8" y="50" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="65" class="lt" text-anchor="middle">Street Dogs</text>
+        <rect x="8" y="76" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="91" class="lt" text-anchor="middle">Dark Horses</text>
+
+        <!-- Group B label -->
+        <text x="8" y="130" class="lg">GROUP B</text>
+        <rect x="8" y="136" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="151" class="lt" text-anchor="middle">Rapid FC</text>
+        <rect x="8" y="162" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="177" class="lt" text-anchor="middle">Cold Blooded</text>
+        <rect x="8" y="188" width="108" height="22" rx="1" class="bt"/>
+        <text x="62" y="203" class="lt" text-anchor="middle">The Outlaws</text>
+
+        <!-- Lines A to SF1 -->
+        <path d="M116 35 H148 V63 H154" class="bl"/>
+        <path d="M116 61 H148 V63" class="bl"/>
+        <!-- SF1 -->
+        <rect x="154" y="50" width="108" height="22" rx="1" class="bt"/>
+        <text x="163" y="65" class="lt">A1 vs B2</text>
+        <text x="242" y="58" class="lg" text-anchor="end">SF 1</text>
+
+        <!-- Lines B to SF2 -->
+        <path d="M116 147 H148 V175 H154" class="bl"/>
+        <path d="M116 173 H148 V175" class="bl"/>
+        <!-- SF2 -->
+        <rect x="154" y="162" width="108" height="22" rx="1" class="bt"/>
+        <text x="163" y="177" class="lt">B1 vs A2</text>
+        <text x="242" y="170" class="lg" text-anchor="end">SF 2</text>
+
+        <!-- Lines to Final -->
+        <path d="M262 61 H300 V105 H308" class="bl-g"/>
+        <path d="M262 173 H300 V105" class="bl-g"/>
+
+        <!-- Final -->
+        <rect x="308" y="88" width="130" height="34" rx="1" class="bt-f"/>
+        <text x="373" y="101" class="lw" text-anchor="middle" style="fill:rgba(200,255,0,0.9);">THE FINAL</text>
+        <text x="373" y="115" class="lt" text-anchor="middle">Winner vs Winner</text>
+
+        <!-- Trophy -->
+        <text x="470" y="112" font-size="26" text-anchor="middle" style="fill:rgba(255,215,0,0.65)">🏆</text>
+
+        <!-- 3rd place -->
+        <rect x="154" y="110" width="108" height="22" rx="1" class="bt" style="opacity:0.55"/>
+        <text x="163" y="125" class="lt" style="opacity:0.6">3rd Place Play-off</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+
+<!-- RULES -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">📜 The Law</p>
+  <h2 class="sec-title">Ground Rules</h2>
+
+  <div class="rules-grid">
+    <div class="rule-card">
+      <span class="rule-emoji">⏱️</span>
+      <div class="rule-title">Match Duration</div>
+      <div class="rule-text"><strong>15 minutes each half.</strong> No exceptions. Clock doesn't stop. Full time is full time.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🧍</span>
+      <div class="rule-title">Team Size</div>
+      <div class="rule-text"><strong>4 v 4</strong> — including a goalkeeper or floating player. Squads randomized before the day.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">📊</span>
+      <div class="rule-title">Points System</div>
+      <div class="rule-text"><strong>Win = 3pts · Draw = 1pt · Loss = 0pts.</strong> Tiebreaker: Goal Difference → Goals Scored → Head-to-Head.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🟨</span>
+      <div class="rule-title">Yellow Card</div>
+      <div class="rule-text"><strong>3-minute sin bin</strong> at the sidelines. Team plays short while you're out. Keep your head.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🟥</span>
+      <div class="rule-title">Red Card</div>
+      <div class="rule-text"><strong>Two yellows = red.</strong> Straight red also possible. Ejected for the match — team plays with <strong>3 men</strong> for the remainder.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🔄</span>
+      <div class="rule-title">Substitutions</div>
+      <div class="rule-text"><strong>Fluid subs</strong> — roll them on and off as needed. No limit, no stoppage required.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">🏆 Prize Structure</p>
+  <h2 class="sec-title">What You're Playing For</h2>
+
+  <div class="rewards-stack">
+    <div class="rw-row g">
+      <div class="rw-pos">1st</div>
+      <div class="rw-info">
+        <div class="rw-title">🥇 Champions</div>
+        <div class="rw-prizes">
+          <span class="prize-chip">🥇 Gold Medal</span>
+          <span class="prize-chip">🖼️ Framed Champions Photo</span>
+          <span class="prize-chip">🏛️ Ikole H.O.R. Hall of Fame — First Entry</span>
+          <span class="prize-chip">👑 Bragging Rights (Until Next Time)</span>
+        </div>
+      </div>
+      <div class="rw-bg">🥇</div>
+    </div>
+
+    <div class="rw-row s">
+      <div class="rw-pos">2nd</div>
+      <div class="rw-info">
+        <div class="rw-title">🥈 Runners-Up</div>
+        <div class="rw-prizes">
+          <span class="prize-chip">🥈 Silver Medal</span>
+          <span class="prize-chip">📸 Team Photo</span>
+        </div>
+      </div>
+      <div class="rw-bg">🥈</div>
+    </div>
+
+    <div class="rw-row b">
+      <div class="rw-pos">3rd</div>
+      <div class="rw-info">
+        <div class="rw-title">🥉 3rd Place</div>
+        <div class="rw-prizes">
+          <span class="prize-chip">🥉 Bronze Medal</span>
+        </div>
+      </div>
+      <div class="rw-bg">🥉</div>
+    </div>
+
+    <div class="rw-row sp">
+      <div class="rw-pos">🌟</div>
+      <div class="rw-info">
+        <div class="rw-title">Individual Awards</div>
+        <div class="rw-prizes">
+          <span class="prize-chip">⚽ Top Scorer</span>
+          <span class="prize-chip">🧤 Best Goalkeeper</span>
+          <span class="prize-chip">💫 Player of the Tournament</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFRESHMENTS -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">🧃 Refreshments</p>
+  <h2 class="sec-title">Staying Hydrated</h2>
+  <div class="refresh-box">
+    <div class="refresh-icon">💧</div>
+    <div>
+      <div class="refresh-title">Pure Water — Provided Each Match</div>
+      <div class="refresh-desc">Refreshments will be available throughout the day for all players. Hydration on us — no excuses for running out of legs.</div>
+      <span class="refresh-note">"Fit be just pure water sha" — Sports Director, Sijibomi</span>
+    </div>
+  </div>
+</section>
+
+<!-- CREW -->
+<div class="divider"></div>
+<section class="section">
+  <p class="sec-label">🤝 The Crew</p>
+  <h2 class="sec-title">Organising Team</h2>
+
+  <div class="crew-box">
+    <div class="director-row">
+      <div class="director-avatar" style="width:72px;height:72px;padding:0;overflow:hidden;">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="72">
+          <rect width="72" height="72" rx="2" fill="rgba(200,255,0,0.07)"/>
+          <!-- body/jacket -->
+          <path d="M22 50 C22 39 27 35 36 34 C45 35 50 39 50 50 L50 64 L22 64 Z" fill="rgba(200,255,0,0.12)" stroke="#C8FF00" stroke-width="1.3"/>
+          <!-- collar V -->
+          <path d="M31 34 L36 40 L41 34" stroke="#C8FF00" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- whistle on lanyard -->
+          <circle cx="36" cy="44" r="2.5" stroke="#C8FF00" stroke-width="1.1" fill="rgba(200,255,0,0.15)"/>
+          <line x1="36" y1="46.5" x2="36" y2="50" stroke="#C8FF00" stroke-width="1" stroke-dasharray="2 1.5"/>
+          <!-- head -->
+          <circle cx="36" cy="22" r="10" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1.3"/>
+          <!-- eyes -->
+          <line x1="31" y1="21" x2="33.5" y2="21" stroke="#C8FF00" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="38.5" y1="21" x2="41" y2="21" stroke="#C8FF00" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- smile -->
+          <path d="M32 26 Q36 29 40 26" stroke="#C8FF00" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+          <!-- cap -->
+          <path d="M26 19 Q36 13 46 19" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="25" y1="19" x2="47" y2="19" stroke="#C8FF00" stroke-width="1"/>
+          <line x1="24" y1="19" x2="20" y2="21" stroke="#C8FF00" stroke-width="1.1" stroke-linecap="round"/>
+          <!-- clipboard in hand -->
+          <rect x="49" y="36" width="12" height="16" rx="1.5" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1"/>
+          <line x1="51" y1="40" x2="59" y2="40" stroke="#C8FF00" stroke-width="0.9"/>
+          <line x1="51" y1="43" x2="59" y2="43" stroke="#C8FF00" stroke-width="0.9"/>
+          <line x1="51" y1="46" x2="56" y2="46" stroke="#C8FF00" stroke-width="0.9"/>
+          <!-- star badge on chest -->
+          <path d="M28 42 L29 45 L32 45 L29.5 47 L30.5 50 L28 48.2 L25.5 50 L26.5 47 L24 45 L27 45 Z" fill="rgba(200,255,0,0.2)" stroke="#C8FF00" stroke-width="0.8"/>
+        </svg>
+      </div>
+      <div>
+        <div class="director-title">⚽ Ikole H.O.R. Sports Director</div>
+        <div class="director-name">Sijibomi</div>
+      </div>
+    </div>
+    <div class="director-row" style="margin-bottom:20px;padding-bottom:20px;">
+      <div class="director-avatar" style="width:72px;height:72px;padding:0;overflow:hidden;">
+        <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg" width="72" height="72">
+          <rect width="72" height="72" rx="2" fill="rgba(200,255,0,0.05)"/>
+          <!-- Podium / plinth base -->
+          <rect x="18" y="54" width="36" height="6" rx="1" fill="rgba(200,255,0,0.12)" stroke="#C8FF00" stroke-width="1.1"/>
+          <!-- Podium column -->
+          <rect x="24" y="42" width="24" height="14" rx="1" fill="rgba(200,255,0,0.07)" stroke="#C8FF00" stroke-width="1.1"/>
+          <!-- Laurel wreath — left arc -->
+          <path d="M20 34 C14 28 14 18 22 16" stroke="#C8FF00" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="17" cy="26" rx="3" ry="5" transform="rotate(-30 17 26)" fill="rgba(200,255,0,0.15)" stroke="#C8FF00" stroke-width="1"/>
+          <ellipse cx="15" cy="20" rx="2.5" ry="4" transform="rotate(-10 15 20)" fill="rgba(200,255,0,0.12)" stroke="#C8FF00" stroke-width="0.9"/>
+          <!-- Laurel wreath — right arc -->
+          <path d="M52 34 C58 28 58 18 50 16" stroke="#C8FF00" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="55" cy="26" rx="3" ry="5" transform="rotate(30 55 26)" fill="rgba(200,255,0,0.15)" stroke="#C8FF00" stroke-width="1"/>
+          <ellipse cx="57" cy="20" rx="2.5" ry="4" transform="rotate(10 57 20)" fill="rgba(200,255,0,0.12)" stroke="#C8FF00" stroke-width="0.9"/>
+          <!-- Head -->
+          <circle cx="36" cy="20" r="9" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1.3"/>
+          <!-- Eyes -->
+          <line x1="31.5" y1="19" x2="33.5" y2="19" stroke="#C8FF00" stroke-width="1.2" stroke-linecap="round"/>
+          <line x1="38.5" y1="19" x2="40.5" y2="19" stroke="#C8FF00" stroke-width="1.2" stroke-linecap="round"/>
+          <!-- Smile -->
+          <path d="M33 24 Q36 27 39 24" stroke="#C8FF00" stroke-width="1.1" stroke-linecap="round" fill="none"/>
+          <!-- Collar / robe -->
+          <path d="M27 30 C27 28 32 26 36 26 C40 26 45 28 45 30 L47 42 L25 42 Z" fill="rgba(200,255,0,0.1)" stroke="#C8FF00" stroke-width="1.2"/>
+          <!-- Senator sash diagonal -->
+          <line x1="30" y1="28" x2="43" y2="40" stroke="#C8FF00" stroke-width="1" stroke-dasharray="2 2" opacity="0.5"/>
+          <!-- Star on chest -->
+          <path d="M36 32 L37 35 L40 35 L37.5 37 L38.5 40 L36 38.2 L33.5 40 L34.5 37 L32 35 L35 35 Z" fill="rgba(200,255,0,0.25)" stroke="#C8FF00" stroke-width="0.8"/>
+          <!-- Crown / laurel top centre knot -->
+          <circle cx="36" cy="11" r="2.5" fill="rgba(200,255,0,0.2)" stroke="#C8FF00" stroke-width="1"/>
+        </svg>
+      </div>
+      <div>
+        <div class="director-title">🏛️ Ikole H.O.R. Senator</div>
+        <div class="director-name">Ibikunle</div>
+      </div>
+    </div>
+    <div class="admins-label">Tournament Administrators</div>
+    <div class="admins-row">
+      <div class="admin-chip">Dayo</div>
+      <div class="admin-chip">Turbo</div>
+      <div class="admin-chip">Glory</div>
+      <div class="admin-chip">Ope</div>
+      <div class="admin-chip">Oliver</div>
+    </div>
+  </div>
+</section>
+
+<!-- FANTASY POINTS -->
+<div class="divider"></div>
+<section class="section" id="fantasy-section">
+  <p class="sec-label">🏆 Fantasy Points</p>
+  <h2 class="sec-title">Rate The Players</h2>
+  <p style="font-size:13px;color:var(--grey);margin-bottom:36px;font-style:italic;">Track goals, assists, ball recoveries and saves. Crown your own MVP.</p>
+
+  <a href="fantasy.html" class="fantasy-cta-wrap">
+    <div class="fantasy-card">
+
+      <!-- Animated background bubbles -->
+      <div class="fcard-bubbles">
+        <span class="fb fb1"></span><span class="fb fb2"></span><span class="fb fb3"></span>
+        <span class="fb fb4"></span><span class="fb fb5"></span><span class="fb fb6"></span>
+        <span class="fb fb7"></span><span class="fb fb8"></span>
+      </div>
+
+      <!-- Top row: scoring chips -->
+      <div class="fcard-chips">
+        <div class="fchip fchip-g">
+          <span class="fchip-pts">4</span>
+          <span class="fchip-label">⚽ Goal</span>
+        </div>
+        <div class="fchip fchip-a">
+          <span class="fchip-pts">2</span>
+          <span class="fchip-label">👟 Assist</span>
+        </div>
+        <div class="fchip fchip-br">
+          <span class="fchip-pts">1</span>
+          <span class="fchip-label">🛡 Recovery</span>
+        </div>
+        <div class="fchip fchip-sv">
+          <span class="fchip-pts">1</span>
+          <span class="fchip-label">🧤 Save</span>
+        </div>
+        <div class="fchip fchip-ap">
+          <span class="fchip-pts">1</span>
+          <span class="fchip-label">👟 Appearance</span>
+        </div>
+        <div class="fchip fchip-gc">
+          <span class="fchip-pts">-1</span>
+          <span class="fchip-label">💀 per 2 Conceded</span>
+        </div>
+      </div>
+      </div>
+
+      <!-- Centre big call to action -->
+      <div class="fcard-center">
+        <div class="fcard-trophy">🏆</div>
+        <div class="fcard-main-title">FANTASY POINTS</div>
+        <div class="fcard-main-sub">Log stats · Watch the leaderboard live · Crown your MVP</div>
+        <div class="fcard-btn">
+          <span>Open Fantasy Tracker</span>
+          <span class="fcard-arrow">→</span>
+        </div>
+      </div>
+
+      <!-- Bottom: mini player pills -->
+      <div class="fcard-players">
+        <div class="fcard-players-label">All 39 Players Tracked</div>
+        <div class="fcard-pills">
+          <span class="fpill" style="--tc:#C8FF00">Lekan</span>
+          <span class="fpill" style="--tc:#FF3B3B">Glory</span>
+          <span class="fpill" style="--tc:#A78BFA">Destiny</span>
+          <span class="fpill" style="--tc:#F59E0B">Palmer</span>
+          <span class="fpill" style="--tc:#38BDF8">Wizzy</span>
+          <span class="fpill" style="--tc:#FB923C">Oblack</span>
+          <span class="fpill" style="--tc:#C8FF00">Khalid</span>
+          <span class="fpill" style="--tc:#FF3B3B">Daniel</span>
+          <span class="fpill" style="--tc:#A78BFA">Oliver</span>
+          <span class="fpill" style="--tc:#F59E0B">Victor</span>
+          <span class="fpill fpill-more">+26 more →</span>
+        </div>
+      </div>
+
+      <!-- 6 match mini scorecards -->
+      <div class="fcard-matches">
+        <div class="fmatch"><span style="color:#C8FF00">Iron Wall</span><span class="fmsep">vs</span><span style="color:#FF3B3B">Street Dogs</span></div>
+        <div class="fmatch"><span style="color:#F59E0B">Rapid FC</span><span class="fmsep">vs</span><span style="color:#FB923C">The Outlaws</span></div>
+        <div class="fmatch"><span style="color:#C8FF00">Iron Wall</span><span class="fmsep">vs</span><span style="color:#A78BFA">Dark Horses</span></div>
+        <div class="fmatch"><span style="color:#F59E0B">Rapid FC</span><span class="fmsep">vs</span><span style="color:#38BDF8">Cold Blooded</span></div>
+        <div class="fmatch"><span style="color:#FF3B3B">Street Dogs</span><span class="fmsep">vs</span><span style="color:#A78BFA">Dark Horses</span></div>
+        <div class="fmatch"><span style="color:#38BDF8">Cold Blooded</span><span class="fmsep">vs</span><span style="color:#FB923C">The Outlaws</span></div>
+      </div>
+
+    </div>
+  </a>
+</section>
+
+<!-- FOOTER -->
+<div class="divider"></div>
+<footer>
+  <span>The Cage · Ikole H.O.R. · 4v4 · Metropolitano</span>
+  <span>Friday 9 May · 4:00 PM · Metropolitano</span>
+</footer>
+
+<script src="js/index.js"></script>
+</body>
+</html>
