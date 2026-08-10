@@ -1,6 +1,6 @@
 # Predictive Maintenance for Smart Office Systems
 
-> **Author:** Oluborode Sunday Kehinde  
+> **Author:** Oluborode Sijibomi Kolade  
 > **Department:** Mechatronics Engineering, Federal University Oye-Ekiti (FUOYE)  
 > **Domain:** Industrial Internet of Things (IIoT), Smart Infrastructure & Predictive Maintenance  
 
